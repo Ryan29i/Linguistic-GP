@@ -1,15 +1,19 @@
-# Linguistic Lab
+# Linguistic Lab (React + Flask)
 
-A small web interface for exploring six NLP analyses from the supplied NLTK and spaCy example: tokenization, stopword removal, morphological analysis, POS tagging, noun phrase chunking, and named entity recognition.
+NLP workspace: tokenization, stopwords, morphology, POS tagging, NP chunking, NER, plus a **WordNet** dictionary (all meanings + synonyms).
 
-## Run locally
-
-```bash
+## Run
+```powershell
 python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python -m spacy download en_core_web_sm
-python app.py
+.\.venv\Scripts\pip install -r requirements.txt
+.\.venv\Scripts\python -m spacy download en_core_web_sm
+cd frontend; npm install; npm run build; cd ..
+.\.venv\Scripts\python app.py      # http://127.0.0.1:5000
 ```
+Dev mode: run `python app.py` and `npm run dev` (port 5173, proxies /api).
+Tests: `python -m pytest`
 
-Open <http://127.0.0.1:5000>. The first analysis downloads the NLTK tokenizer, stopword, and tagger data if they are not already installed. Input is limited to 5,000 characters.
+## Logic fixes
+- POS tags now come from spaCy's contextual tagger (NLTK's flat tagger mislabelled adjectives as nouns).
+- Chunking runs per sentence, accepts DT/PRP$/CD, adverb+adjective (JJ/JJR/JJS) and participles (VBG/VBN).
+- Stopwords handle contractions (`n't`), exclude punctuation from counts.
